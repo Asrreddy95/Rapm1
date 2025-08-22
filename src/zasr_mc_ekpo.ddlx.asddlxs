@@ -1,0 +1,42 @@
+@Metadata.layer: #CORE
+annotate entity ZASR_C_EKPO
+    with 
+    
+{
+ @UI.facet: [{  
+                  id : 'purno',
+                  purpose: #STANDARD,
+                  type: #IDENTIFICATION_REFERENCE,
+                  label: 'PO Item',
+                  position: 10      
+  }]
+ @UI.hidden: true  
+    purno;
+  @UI.hidden: true  
+    puritem;
+// @UI.lineItem: [{ position: 10 , importance: #HIGH }]  
+// @UI.identification: [{ position: 10 ,  label: 'Po Number', importance: #HIGH  }]
+//    purno;
+//   @UI:{ lineItem: [{ position: 20,  importance: #HIGH }] }
+//   @UI:{ identification: [{ position: 20, label:'PO Item', importance: #HIGH }] }
+//   puritem;  
+     @UI:{ lineItem: [{ position: 30,  importance: #HIGH }] }
+  @UI:{ identification: [{ position: 30, label: 'material', importance: #HIGH }] }
+  material;
+     @UI:{ lineItem: [{ position: 40,  importance: #HIGH }] }
+  @UI:{ identification: [{ position: 40, label: 'Qty', importance: #HIGH }] }
+   qty;
+//     @UI:{ lineItem: [{ position: 50,  importance: #HIGH }] }
+//  @UI:{ identification: [{ position: 50, label: 'Uom', importance: #HIGH }] }
+//  uom;
+     @UI:{ lineItem: [{ position: 60,  importance: #HIGH }] }
+  @UI:{ identification: [{ position: 60, label:'Plant', importance: #HIGH }] }
+  plant;
+   @UI:{ lineItem: [{ position: 70, importance: #HIGH }] }
+  @UI:{ identification: [{ position: 70,  label : 'Icat', importance: #HIGH }] }
+  icat;
+     @UI:{ lineItem: [{ position: 70,  importance: #HIGH }] }
+  @UI:{ identification: [{ position: 70, label: 'delflag', importance: #HIGH }] }
+  delflag;
+    
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service definition for PO'
+define service ZASR_SD_EKKO {
+  expose ZASR_C_EKKO;
+  expose ZASR_C_EKPO;
+}

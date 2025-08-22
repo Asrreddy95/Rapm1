@@ -1,0 +1,61 @@
+managed implementation in class zbp_asr_i_ekko unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZASR_I_EKKO alias _Header
+persistent table zasr_ekko
+
+draft table zasr_ekko1
+lock master
+total etag totlackchanged
+authorization master ( global, instance )
+etag master lchangedat
+{
+  create;
+  update;
+  delete;
+  field ( numbering : managed, readonly ) purno;
+  association _Iteminfo { create; with draft; }
+
+  draft action Edit;
+  draft action Discard;
+  draft action Resume;
+  draft action Activate optimized;
+  draft determine action Prepare;
+
+  mapping for ZASR_EKKO {
+  purno = purno;
+  comcode =  comcode;
+  potype  =  potype;
+  vendor =   vendor;
+  org   =      org;
+  pogroup  =  pogroup;
+  lchangedat =lchangedat;
+  }
+
+}
+
+define behavior for ZASR_I_EKPO alias Item
+persistent table zasr_ekpo
+draft table zasr_ekpo1
+lock dependent by _Header
+authorization dependent by _Header
+//etag master LocalLastChangedAt
+{
+  update;
+  delete;
+  field ( readonly ) purno;
+  field ( numbering : managed, readonly ) puritem;
+  association _Header { with draft; }
+
+  mapping for ZASR_EKPO {
+    purno = purno;
+    puritem = purit ;
+    material = mat;
+    qty = qty;
+    uom = uom;
+    plant =  plant;
+    icat = icat;
+    delflag = delflag;
+   }
+}

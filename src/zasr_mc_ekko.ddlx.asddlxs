@@ -1,0 +1,55 @@
+@Metadata.layer: #CORE
+
+@UI:{ headerInfo:{ typeName: 'Purchase order',
+                   typeNamePlural: 'Purchase orders',
+                   title:{ type: #STANDARD, value: 'purno' } },
+          presentationVariant: [{ sortOrder: [{  by : 'purno', direction: #ASC }] }] }
+annotate entity ZASR_C_EKKO
+    with 
+{
+  @UI.facet: [{ id:'Header',
+                purpose: #STANDARD,
+                type: #IDENTIFICATION_REFERENCE,
+                label: 'Header',
+                position: 10
+
+           }, {
+               id: 'iteminfo',
+               purpose: #STANDARD,
+               type: #LINEITEM_REFERENCE,
+               label: 'Iteminfo',
+               targetElement: '_Iteminfo',
+               position: 20
+           }
+           ]
+//    @UI.hidden: true  
+//    purno;
+
+ @UI:{ lineItem: [{ position: 10,  label: 'Po Number', importance: #HIGH }] } //list page label
+ @UI:{ identification: [{ position: 10, label: 'Po Number', importance: #HIGH }] } //interactive label
+ @UI.selectionField: [{element: 'purno'}]  // select options
+ @EndUserText.label: 'PO NUM' // select options text
+   purno;
+   
+   @UI:{ lineItem: [{ position: 20, label: 'Company code', importance: #HIGH }] }
+   @UI:{ identification: [{ position: 20, label: 'Company code', importance: #HIGH }] }
+ @Consumption.valueHelpDefinition: [{ entity: { name: 'zasr_i_ekko', element: 'comcode' } }] //f4 value
+   comcode;  
+     @UI:{ lineItem: [{ position: 30, label: 'Po Type', importance: #HIGH }] }
+  @UI:{ identification: [{ position: 30, label: 'Po Type', importance: #HIGH }] }
+   potype;
+     @UI:{ lineItem: [{ position: 40, label: 'Vendor', importance: #HIGH }] }
+  @UI:{ identification: [{ position: 40,  label: 'Vendor', importance: #HIGH }] }
+  vendor;
+     @UI:{ lineItem: [{ position: 50, label: 'Org', importance: #HIGH }] }
+  @UI:{ identification: [{ position: 50, label: 'Org', importance: #HIGH }] }
+   org;
+     @UI:{ lineItem: [{ position: 60, label: 'Po group', importance: #HIGH }] }
+  @UI:{ identification: [{ position: 60, label: 'Po group', importance: #HIGH }] }
+
+  pogroup;
+   @UI:{ lineItem: [{ position: 70, label: 'Changed date', importance: #HIGH }] }
+  @UI:{ identification: [{ position: 70, label: 'Changed date', importance: #LOW }] }
+  lchangedat;
+    
+}

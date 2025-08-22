@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition  1'
+define service ZASR_SD_EKKO_1 {
+  expose ZASR_C_EKKO;
+}
